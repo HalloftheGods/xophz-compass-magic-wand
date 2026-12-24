@@ -59,6 +59,9 @@ class Xophz_Compass_Magic_Wand_Public {
 			);
 		}
 
+		// The theme's files need the theme's version, or caches keep old copies after a theme update.
+		$theme_version = wp_get_theme( get_template() )->get( 'Version' );
+
 		// Fallback registration for modular section stylesheets if not enqueued by theme
 		$section_categories = array(
 			'hero-overlap',
@@ -79,7 +82,7 @@ class Xophz_Compass_Magic_Wand_Public {
 						$handle,
 						get_template_directory_uri() . '/assets/css/sections/' . $category . '.css',
 						array( 'magic-hat-variables', 'magic-hat-font-awesome' ),
-						$this->version,
+						$theme_version,
 						'all'
 					);
 				}
@@ -144,6 +147,9 @@ class Xophz_Compass_Magic_Wand_Public {
 			true
 		);
 
+		// The theme's files need the theme's version, or caches keep old copies after a theme update.
+		$theme_version = wp_get_theme( get_template() )->get( 'Version' );
+
 		// Ensure section category styles are enqueued in live preview iframe
 		$section_categories = array(
 			'hero-overlap',
@@ -163,7 +169,7 @@ class Xophz_Compass_Magic_Wand_Public {
 						$handle,
 						get_template_directory_uri() . '/assets/css/sections/' . $category . '.css',
 						array(),
-						$this->version,
+						$theme_version,
 						'all'
 					);
 				}
@@ -177,7 +183,7 @@ class Xophz_Compass_Magic_Wand_Public {
 					'magic-hat-phone-slider',
 					get_template_directory_uri() . '/assets/js/phone-slider.js',
 					array(),
-					$this->version,
+					$theme_version,
 					true
 				);
 			}

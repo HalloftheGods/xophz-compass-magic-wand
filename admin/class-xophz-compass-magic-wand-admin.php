@@ -123,13 +123,15 @@ class Xophz_Compass_Magic_Wand_Admin {
 		if ( function_exists( 'get_template_directory' ) ) {
 			$template_dir = get_template_directory();
 			$template_uri = get_template_directory_uri();
+			// The theme's files need the theme's version, or caches keep old copies after a theme update.
+			$theme_version = wp_get_theme( get_template() )->get( 'Version' );
 
 			if ( file_exists( $template_dir . '/assets/font-awesome/font-awesome.min.css' ) ) {
 				wp_enqueue_style( 'magic-hat-font-awesome', $template_uri . '/assets/font-awesome/font-awesome.min.css', array(), '4.7.0' );
 			}
 
 			if ( file_exists( $template_dir . '/assets/css/variables.css' ) ) {
-				wp_enqueue_style( 'magic-hat-variables', $template_uri . '/assets/css/variables.css', array(), $this->version );
+				wp_enqueue_style( 'magic-hat-variables', $template_uri . '/assets/css/variables.css', array(), $theme_version );
 			}
 
 			// Enqueue modular section category stylesheets for live preview rendering
@@ -149,7 +151,7 @@ class Xophz_Compass_Magic_Wand_Admin {
 						'magic-hat-section-' . $category,
 						$template_uri . '/assets/css/sections/' . $category . '.css',
 						array( 'wp-block-library' ),
-						$this->version
+						$theme_version
 					);
 				}
 			}

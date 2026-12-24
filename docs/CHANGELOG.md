@@ -5,6 +5,11 @@ All notable changes to the Xophz Compass Magic Wand plugin are documented in thi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2026-12-24]
+
+### Fixed
+- Magic Hat's style files and phone slider script load with Magic Hat's version instead of this plugin's, on public pages, in the live preview and in the Customizer, so browsers and Cloudflare fetch them again after a theme update. Test: `tests/theme-asset-versions.test.mjs`. (#8144)
+
 ## [2026-09-23]
 
 ### Fixed
